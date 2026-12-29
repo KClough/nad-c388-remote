@@ -1,0 +1,384 @@
+:root {
+  color-scheme: light dark;
+  --ground: #eeefec;
+  --key: #ffffff;
+  --key-down: #dfe1dc;
+  --ink: #17181a;
+  --quiet: #5b5f63;
+  --lit: #0d89d2;
+  --lit-text: #006faf; /* darker: readable as small text */
+  --on-lit: #ffffff;
+  --alert: #a3271c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #131416;
+    --key: #222428;
+    --key-down: #2e3136;
+    --ink: #f1f2ef;
+    --quiet: #9b9fa4;
+    --lit-text: #0d89d2;
+    --alert: #ffb1a6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.3 -apple-system, system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+main {
+  min-height: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: calc(env(safe-area-inset-top) + 20px) calc(env(safe-area-inset-right) + 20px)
+    calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 20px);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--quiet);
+  margin-bottom: 8px;
+}
+
+#status {
+  color: var(--quiet);
+}
+
+[data-power='on'][data-link='ok'] #status {
+  color: var(--lit-text);
+}
+
+button {
+  font: inherit;
+  font-size: 19px;
+  font-weight: 500;
+  color: inherit;
+  background: var(--key);
+  border: 0;
+  border-radius: 14px;
+  min-height: 60px;
+  padding: 6px 10px;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+
+button:active:not(:disabled) {
+  background: var(--key-down);
+}
+
+button[aria-pressed='true'] {
+  background: var(--lit);
+  color: var(--on-lit);
+  font-weight: 700;
+}
+
+button:disabled {
+  color: var(--quiet);
+}
+
+button:disabled[aria-pressed='true'] {
+  background: var(--key-down);
+}
+
+button[aria-busy='true'] {
+  animation: wait 0.8s ease-in-out infinite alternate;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--lit);
+  outline-offset: 3px;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.round {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.keys {
+  display: flex;
+  gap: 12px;
+}
+
+#power,
+#openVisuals {
+  width: 60px;
+  height: 60px;
+}
+
+svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+#volume {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  padding: 12px 0;
+}
+
+.level {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.level button {
+  touch-action: none;
+}
+
+#reading {
+  text-align: center;
+  line-height: 1;
+}
+
+#db {
+  display: block;
+  font-size: clamp(48px, 16vw, 68px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+#unit {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--quiet);
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--key);
+  overflow: hidden;
+}
+
+#fill {
+  height: 100%;
+  width: 100%;
+  background: var(--lit);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.15s;
+}
+
+main:not([data-power='on'][data-link='ok']) #db,
+main:not([data-power='on'][data-link='ok']) #unit {
+  color: var(--quiet);
+}
+
+#choices {
+  display: grid;
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#message {
+  min-height: 44px;
+  font-size: 15px;
+  text-align: center;
+  color: var(--alert);
+}
+
+/* The visuals are behind the remote (data-visuals="background") or alone on the screen ("full"). */
+#canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+#remote {
+  position: relative;
+}
+
+/* Light on dark in both themes. */
+body:not([data-visuals='off']) {
+  color-scheme: dark;
+  --ground: #0b0c0d;
+  --key: rgb(24 26 29 / 0.78);
+  --key-down: rgb(60 64 70 / 0.85);
+  --ink: #ffffff;
+  --quiet: #ffffff;
+  --lit-text: #ffffff;
+  --alert: #ffffff;
+}
+
+/* Dim enough that white text is readable on a white picture (4.5:1). */
+[data-visuals='background'] #canvas {
+  opacity: 0.4;
+}
+
+[data-visuals='full'] #canvas {
+  opacity: 1;
+}
+
+[data-visuals='full'] #remote {
+  visibility: hidden;
+}
+
+#visuals {
+  position: fixed;
+  inset: 0;
+  color: #fff;
+}
+
+#visuals[hidden] {
+  display: none;
+}
+
+#visualsClose,
+#presetBar {
+  position: absolute;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+#visualsClose {
+  top: calc(env(safe-area-inset-top) + 20px);
+  right: calc(env(safe-area-inset-right) + 20px);
+}
+
+#presetBar {
+  left: calc(env(safe-area-inset-left) + 20px);
+  right: calc(env(safe-area-inset-right) + 20px);
+  bottom: calc(env(safe-area-inset-bottom) + 20px);
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#visuals[data-controls='off'] :is(#visualsClose, #presetBar) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#visuals button {
+  width: 60px;
+  height: 60px;
+  background: rgb(0 0 0 / 0.55);
+}
+
+#visuals button:active {
+  background: rgb(0 0 0 / 0.8);
+}
+
+#preset {
+  font-size: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: rgb(0 0 0 / 0.55);
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  main {
+    max-width: 860px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    gap: 12px 40px;
+    padding-top: calc(env(safe-area-inset-top) + 14px);
+  }
+
+  header {
+    grid-column: 1;
+  }
+
+  #volume {
+    grid-column: 1;
+  }
+
+  #db {
+    font-size: 48px;
+  }
+
+  #choices {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-content: center;
+    gap: 14px;
+  }
+
+  #message {
+    grid-column: 1 / 3;
+    min-height: 20px;
+  }
+
+  button {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #canvas,
+  #fill {
+    transition: none;
+  }
+
+  button[aria-busy='true'] {
+    animation: none;
+    opacity: 0.6;
+  }
+}

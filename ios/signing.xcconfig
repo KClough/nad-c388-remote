@@ -1,0 +1,5 @@
+// Your own app ID and Apple team go into signing.local.xcconfig next to this file (not in git):
+//   PRODUCT_BUNDLE_IDENTIFIER = com.yourname.nad-remote
+//   DEVELOPMENT_TEAM = ABCDE12345
+PRODUCT_BUNDLE_IDENTIFIER = com.example.nad-remote
+#include? "signing.local.xcconfig"

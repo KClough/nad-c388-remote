@@ -1,0 +1,15 @@
+[Unit]
+Description=NAD C388 remote control server
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/nad-c388-remote/server
+Environment=NAD_SERIAL_PORT=/dev/serial/by-id/YOUR-ADAPTER
+ExecStart=/usr/bin/node app.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

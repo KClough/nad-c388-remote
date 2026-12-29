@@ -1,0 +1,18 @@
+{
+  "name": "nad-controller",
+  "version": "2.0.0",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "fake": "node test/fake-server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "description": "Controls a NAD C388 over its RS232 port",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "serialport": "^13.0.0"
+  }
+}

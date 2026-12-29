@@ -1,0 +1,23 @@
+{
+  "name": "nad-c388-remote",
+  "version": "1.0.0",
+  "description": "iPhone and iPad remote for the NAD C388 amplifier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/ios": "^8.7.2",
+    "butterchurn": "^2.6.7",
+    "butterchurn-presets": "^2.4.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.2",
+    "vite": "^7.3.1"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>NAD Control</title>
+    <link rel="stylesheet" href="./css/remote.css">
+  </head>
+  <body data-visuals="off">
+    <canvas id="canvas" aria-hidden="true"></canvas>
+
+    <main id="remote" data-link="connecting" data-power="unknown">
+      <header>
+        <div>
+          <h1 id="model">NAD</h1>
+          <p id="status" role="status">Connecting…</p>
+        </div>
+        <div class="keys">
+          <button id="openVisuals" class="round" type="button" aria-label="Visuals">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 9v6M16.5 4v16M21 10v4"/></svg>
+          </button>
+          <button id="power" class="round" type="button" aria-label="Power" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.6 6.6a7.6 7.6 0 1 0 10.8 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="volume" aria-label="Volume">
+        <div class="level">
+          <button id="down" class="round" type="button" aria-label="Volume down">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+          </button>
+          <p id="reading"><span id="db">–</span><small id="unit">dB</small></p>
+          <button id="up" class="round" type="button" aria-label="Volume up">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+          </button>
+        </div>
+        <div class="bar" aria-hidden="true"><div id="fill"></div></div>
+      </section>
+
+      <div id="choices">
+        <section>
+          <h2>Source</h2>
+          <div id="sources" class="grid"></div>
+        </section>
+        <section>
+          <h2>Speakers</h2>
+          <div class="grid">
+            <button id="speakerA" type="button" aria-label="Speakers A" aria-pressed="false">A</button>
+            <button id="speakerB" type="button" aria-label="Speakers B" aria-pressed="false">B</button>
+          </div>
+        </section>
+      </div>
+
+      <p id="message" role="alert"></p>
+    </main>
+
+    <section id="visuals" aria-label="Visuals" data-controls="off" hidden>
+      <button id="visualsClose" class="round" type="button" aria-label="Close visuals">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="presetBar">
+        <button id="presetBack" class="round" type="button" aria-label="Previous preset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <p id="preset"></p>
+        <button id="presetNext" class="round" type="button" aria-label="Next preset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+    <script type="module" src="./js/remote.js"></script>
+  </body>
+</html>
